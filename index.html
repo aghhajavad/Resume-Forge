@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>رزومه‌ساز حرفه‌ای دانشجویی</title>
+
+  <!-- استایل داخلی -->
+  <style>
+    :root {
+      --primary: #1976d2;
+      --primary-dark: #145ea3;
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --border: #e5e7eb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #e0f2fe, #f9fafb);
+      color: var(--text-main);
+    }
+
+    .app-shell {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    header span.badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    header .meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.08);
+      border: 1px solid rgba(148,163,184,0.25);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-header h2 {
+      font-size: 1rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-header small {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .tab {
+      padding: 6px 10px;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+      color: var(--text-muted);
+    }
+
+    .tab.active {
+      background: #eff6ff;
+      border-color: var(--border);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    form section {
+      display: none;
+      padding-top: 4px;
+    }
+
+    form section.active {
+      display: block;
+    }
+
+    .field-group {
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 2px;
+      color: var(--text-muted);
+    }
+
+    .field-label span.req {
+      color: #ef4444;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.83rem;
+      background: #f9fafb;
+      transition: border 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(59,130,246,0.4);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .inline-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .inline-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .chip-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.07s ease, box-shadow 0.1s ease, background 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(37,99,235,0.45);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(37,99,235,0.6);
+    }
+
+    .btn-ghost {
+      background: #eef2ff;
+      color: #4f46e5;
+    }
+
+    .btn-ghost:hover {
+      background: #e0e7ff;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px dashed #cbd5f5;
+      color: #4b5563;
+    }
+
+    .btn-outline:hover {
+      background: #f3f4ff;
+    }
+
+    .status-text {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .preview-shell {
+      background: #f9fafb;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .theme-toggle {
+      display: flex;
+      justify-content: flex-end;
+      padding: 6px 10px;
+      background: #f3f4f6;
+      border-bottom: 1px solid #e5e7eb;
+      gap: 6px;
+    }
+
+    .theme-pill {
+      border-radius: 999px;
+      padding: 2px;
+      background: #e5e7eb;
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    .theme-pill button {
+      border-radius: 999px;
+      border: none;
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .theme-pill button.active {
+      background: #111827;
+      color: #f9fafb;
+    }
+
+    .cv-page {
+      padding: 14px 16px 20px;
+      background: #fdfdfd;
+    }
+
+    .cv-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .cv-header-main h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .cv-header-main p {
+      margin: 2px 0 0 0;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .cv-tagline {
+      font-size: 0.7rem;
+      color: #4b5563;
+      margin-right: auto;
+    }
+
+    .cv-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .cv-contact span::before {
+      content: "• ";
+      margin-left: 2px;
+    }
+
+    /* استایل‌های جدید برای شبکه‌های اجتماعی */
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      margin: 2px;
+    }
+
+    .social-link.telegram {
+      background: #0088cc;
+      color: white;
+    }
+
+    .social-link.telegram:hover {
+      background: #006ba0;
+      transform: translateY(-1px);
+    }
+
+    .social-link.linkedin {
+      background: #0077b5;
+      color: white;
+    }
+
+    .social-link.linkedin:hover {
+      background: #005885;
+      transform: translateY(-1px);
+    }
+
+    .social-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .cv-section {
+      margin-top: 8px;
+    }
+
+    .cv-section h3 {
+      margin: 0 0 4px 0;
+      font-size: 0.85rem;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cv-section h3::before {
+      content: "";
+      display: inline-block;
+      width: 3px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .cv-section p {
+      margin: 2px 0;
+      font-size: 0.8rem;
+    }
+
+    .cert-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 0.78rem;
+    }
+
+    .cert-item:last-child {
+      border-bottom: none;
+    }
+
+    .cert-name {
+      font-weight: 500;
+    }
+
+    .cert-date {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .exp-item {
+      margin-bottom: 4px;
+    }
+
+    .exp-title {
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .exp-desc {
+      font-size: 0.78rem;
+      color: #4b5563;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .skill-chip {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.7rem;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #f9fafb;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, -4px);
+      pointer-events: auto;
+    }
+
+    /* استایل عکس پروفایل */
+    .cv-photo-wrapper {
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid var(--primary);
+      flex-shrink: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #e5e7eb;
+    }
+
+    .cv-photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      body * {
+        visibility: hidden;
+      }
+      .cv-page, .cv-page * {
+        visibility: visible;
+      }
+      .cv-page {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 100%;
+      }
+      .social-link {
+        color: inherit !important;
+        background: rgba(0,0,0,0.1) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div>
+        <h1>رزومه‌ساز حرفه‌ای دانشجویی <span class="badge">Single File</span></h1>
+      </div>
+      <div class="meta"></DIV>
+    </header>
+
+    <div class="layout">
+      <!-- سمت چپ: فرم چندبخشی -->
+      <div class="card">
+        <div class="card-header">
+          <h2>اطلاعات رزومه</h2>
+          <small>هر تب را تکمیل کن، بعد پیش‌نمایش را بساز</small>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-target="sec-basic" type="button">مشخصات</button>
+          <button class="tab" data-target="sec-edu" type="button">تحصیلات</button>
+          <button class="tab" data-target="sec-exp" type="button">تجربه / پروژه</button>
+          <button class="tab" data-target="sec-skills" type="button">مهارت‌ها</button>
+          <button class="tab" data-target="sec-social" type="button">شبکه‌های اجتماعی</button>
+          <button class="tab" data-target="sec-cert" type="button">دوره‌ها و مدارک</button>
+        </div>
+
+        <form id="cv-form" autocomplete="off">
+          <!-- مشخصات -->
+          <section id="sec-basic" class="active">
+            <div class="field-group">
+              <div class="field-label">
+                <span>نام و نام خانوادگی</span>
+                <span class="req">اجباری</span>
+              </div>
+              <input type="text" id="fullName" placeholder="مثال: علی رضایی" required />
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">
+                <span>عنوان شغلی / تحصیلی</span>
+              </div>
+              <input type="text" id="jobTitle" placeholder="مثال: دانشجوی مهندسی نرم‌افزار" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-label"><span>تاریخ تولد</span></div>
+              <input type="text" id="birthDate" placeholder="۱۳۸۰/۰۵/۱۵" />
+            </div>
+
+            <div class="inline-grid-2">
+              <div class="field-group">
+                <div class="field-label"><span>ایمیل</span></div>
+                <input type="email" id="email" placeholder="example@email.com" />
+              </div>
+              <div class="field-group">
+                <div class="field-label"><span>شماره تلفن</span></div>
+                <input type="text" id="phone" placeholder="0912xxxxxxx" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label"><span>آدرس</span></div>
+              <input type="text" id="address" placeholder="شهر، محله، ..." />
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">
+                <span>عکس پروفایل</span>
+              </div>
+              <input type="file" id="profilePhoto" accept="image/*" />
+              <div class="chip-hint">
+                یک تصویر مربع یا نزدیک به مربع انتخاب کن تا در رزومه بهتر دیده شود.
+              </div>
+            </div>
+          </section>
+
+          <!-- تحصیلات -->
+          <section id="sec-edu">
+            <div class="field-group">
+              <div class="field-label"><span>مقطع و رشته</span></div>
+              <input type="text" id="educationDegree" placeholder="کارشناسی مهندسی نرم‌افزار" />
+            </div>
+            <div class="field-group">
+              <div class="field-label"><span>دانشگاه</span></div>
+              <input type="text" id="educationUniversity" placeholder="دانشگاه ..." />
+            </div>
+            <div class="field-group">
+              <div class="field-label"><span>سال‌های تحصیل</span></div>
+              <input type="text" id="educationYears" placeholder="۱۴۰۰ - ۱۴۰۴" />
+            </div>
+          </section>
+
+          <!-- تجربه / پروژه -->
+          <section id="sec-exp">
+            <div class="field-group">
+              <div class="field-label"><span>عنوان تجربه / پروژه اول</span></div>
+              <input type="text" id="expTitle1" placeholder="مثال: پروژه اندروید رزومه‌ساز" />
+            </div>
+            <div class="field-group">
+              <div class="field-label"><span>توضیح کوتاه</span></div>
+              <textarea id="expDesc1" placeholder="تکنولوژی‌ها، مسئولیت‌ها، کاری که انجام دادی ..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label"><span>عنوان تجربه / پروژه دوم</span></div>
+              <input type="text" id="expTitle2" placeholder="مثال: وب‌سایت فروشگاهی ساده" />
+            </div>
+            <div class="field-group">
+              <div class="field-label"><span>توضیح کوتاه</span></div>
+              <textarea id="expDesc2" placeholder="اختیاری؛ اگر پروژه دوم نداری خالی بگذار."></textarea>
+            </div>
+          </section>
+
+          <!-- مهارت‌ها -->
+          <section id="sec-skills">
+            <div class="field-group">
+              <div class="field-label"><span>مهارت‌ها (با کاما جدا کن)</span></div>
+              <input type="text" id="skills" placeholder="HTML, CSS, JavaScript, Android, Git, ..." />
+              <div class="chip-hint">
+                مثال: HTML, CSS, JavaScript, Android, Kotlin, SQL, Git
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">
+                <span>سطح زبان انگلیسی (درصد)</span>
+              </div>
+              <input type="number" id="langLevel" min="0" max="100" placeholder="مثال: 70" />
+              <div class="chip-hint">
+                0-39: مبتدی، 40-69: متوسط، 70-100: پیشرفته.
+              </div>
+            </div>
+          </section>
+
+          <!-- شبکه‌های اجتماعی - جدید -->
+          <section id="sec-social">
+            <div class="field-group">
+              <div class="field-label"><span>آیدی تلگرام (@username)</span></div>
+              <input type="text" id="telegramId" placeholder="@username" />
+            </div>
+            <div class="field-group">
+              <div class="field-label"><span>لینک لینکدین</span></div>
+              <input type="url" id="linkedinUrl" placeholder="https://linkedin.com/in/username" />
+            </div>
+          </section>
+
+          <!-- دوره‌ها و مدارک - جدید -->
+          <section id="sec-cert">
+            <div class="field-group">
+              <div class="field-label"><span>دوره / مدرک ۱</span></div>
+              <input type="text" id="cert1Name" placeholder="مثال: دوره React.js" />
+              <div class="inline-grid-2">
+                <input type="text" id="cert1Institute" placeholder="مؤسسه / پلتفرم" />
+                <input type="text" id="cert1Date" placeholder="۱۴۰۳/۰۶" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label"><span>دوره / مدرک ۲</span></div>
+              <input type="text" id="cert2Name" placeholder="مثال: دوره Node.js (اختیاری)" />
+              <div class="inline-grid-2">
+                <input type="text" id="cert2Institute" placeholder="مؤسسه / پلتفرم" />
+                <input type="text" id="cert2Date" placeholder="۱۴۰۳/۰۷" />
+              </div>
+            </div>
+          </section>
+        </form>
+
+        <div class="toolbar">
+          <button class="btn btn-primary" id="generateBtn" type="button">
+            🔄 ساخت / به‌روزرسانی پیش‌نمایش
+          </button>
+          <button class="btn btn-ghost" id="copyBtn" type="button">
+            📋 کپی متن رزومه
+          </button>
+          <button class="btn btn-ghost" id="printBtn" type="button">
+            🖨 چاپ / ذخیره PDF
+          </button>
+          <button class="btn btn-outline" id="resetBtn" type="button">
+            ♻ پاک کردن اطلاعات
+          </button>
+        </div>
+
+        <div class="status-text" id="statusText">
+          
+        </div>
+      </div>
+
+      <!-- سمت راست: پیش‌نمایش با تم -->
+      <div class="card">
+        <div class="card-header">
+          <h2>پیش‌نمایش رزومه</h2>
+          <small>آنچه برای کارفرما یا استاد ارسال می‌شود</small>
+        </div>
+
+        <div class="preview-shell" id="previewShell">
+          <div class="theme-toggle">
+            <div class="theme-pill">
+              <button type="button" class="theme-btn active" data-theme="light">روشن</button>
+              <button type="button" class="theme-btn" data-theme="dark">تیره</button>
+            </div>
+          </div>
+
+          <div class="cv-page" id="cvPage">
+            <div class="cv-header">
+              <div class="cv-header-main">
+                <h2 id="pv-fullName">نام و نام خانوادگی</h2>
+                <p id="pv-jobTitle">عنوان شغلی / تحصیلی</p>
+              </div>
+              <div class="cv-photo-wrapper">
+                <img id="pv-photo" alt="عکس پروفایل" />
+              </div>
+              <div class="cv-tagline" id="pv-tagline">
+                رزومه تولیدشده با رزومه‌ساز حرفه‌ای دانشجویی
+              </div>
+            </div>
+
+            <div class="cv-contact" id="pv-contact">
+              <span id="pv-email">ایمیل: -</span>
+              <span id="pv-phone">تلفن: -</span>
+              <span id="pv-address">آدرس: -</span>
+              <span id="pv-birthDate">تاریخ تولد: -</span>
+            </div>
+
+            <!-- شبکه‌های اجتماعی - جدید -->
+            <div class="cv-section" id="pv-social">
+              <h3>شبکه‌های اجتماعی</h3>
+              <div id="pv-telegram"></div>
+              <div id="pv-linkedin"></div>
+            </div>
+
+            <div class="cv-section">
+              <h3>تحصیلات</h3>
+              <p id="pv-educationDegree"></p>
+              <p id="pv-educationUniversity"></p>
+              <p id="pv-educationYears"></p>
+            </div>
+
+            <!-- دوره‌ها و مدارک - جدید -->
+            <div class="cv-section" id="pv-cert">
+              <h3>دوره‌ها و مدارک</h3>
+              <div id="pv-cert1" class="cert-item"></div>
+              <div id="pv-cert2" class="cert-item"></div>
+            </div>
+
+            <div class="cv-section">
+              <h3>تجربه / پروژه‌ها</h3>
+              <div id="pv-exp1" class="exp-item"></div>
+              <div id="pv-exp2" class="exp-item"></div>
+            </div>
+
+            <div class="cv-section">
+              <h3>مهارت‌ها</h3>
+              <div id="pv-skills" class="skill-chips"></div>
+            </div>
+
+            <div class="cv-section">
+              <h3>زبان‌ها</h3>
+              <p id="pv-langLevel"></p>
+            </div>
+          </div>
+
+          <div class="footer-note">
+            برای خروجی بهتر، قبل از چاپ تم را انتخاب کن و مطمئن شو اطلاعات کامل است.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast پیام کوچک -->
+  <div class="toast" id="toast"></div>
+
+  <!-- اسکریپت داخلی -->
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    const form = $("cv-form");
+    const generateBtn = $("generateBtn");
+    const copyBtn = $("copyBtn");
+    const printBtn = $("printBtn");
+    const resetBtn = $("resetBtn");
+    const toastEl = $("toast");
+    const statusText = $("statusText");
+    const themeButtons = document.querySelectorAll(".theme-btn");
+    const previewShell = $("previewShell");
+    const tabs = document.querySelectorAll(".tab");
+    const sections = form.querySelectorAll("section");
+    const profilePhotoInput = $("profilePhoto");
+    const photoWrapper = document.querySelector(".cv-photo-wrapper");
+    const photoImg = $("pv-photo");
+
+    const storageKey = "proResumeData_v2";
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    function saveToStorage() {
+      const data = {
+        fullName: $("fullName").value,
+        jobTitle: $("jobTitle").value,
+        birthDate: $("birthDate").value,
+        email: $("email").value,
+        phone: $("phone").value,
+        address: $("address").value,
+        educationDegree: $("educationDegree").value,
+        educationUniversity: $("educationUniversity").value,
+        educationYears: $("educationYears").value,
+        expTitle1: $("expTitle1").value,
+        expDesc1: $("expDesc1").value,
+        expTitle2: $("expTitle2").value,
+        expDesc2: $("expDesc2").value,
+        skills: $("skills").value,
+        langLevel: $("langLevel").value,
+        telegramId: $("telegramId").value,
+        linkedinUrl: $("linkedinUrl").value,
+        cert1Name: $("cert1Name").value,
+        cert1Institute: $("cert1Institute").value,
+        cert1Date: $("cert1Date").value,
+        cert2Name: $("cert2Name").value,
+        cert2Institute: $("cert2Institute").value,
+        cert2Date: $("cert2Date").value
+      };
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(data));
+        statusText.textContent = "ذخیره شد ✔";
+        setTimeout(() => {
+          statusText.textContent = "تغییرات به‌صورت خودکار در مرورگر ذخیره می‌شود (localStorage).";
+        }, 1500);
+      } catch (e) {}
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (!data) return;
+
+        Object.keys(data).forEach(key => {
+          const el = $(key);
+          if (el) el.value = data[key] || "";
+        });
+      } catch (e) {}
+    }
+
+    form.addEventListener("input", () => {
+      saveToStorage();
+    });
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        sections.forEach((sec) => sec.classList.remove("active"));
+        tab.classList.add("active");
+        const targetId = tab.getAttribute("data-target");
+        const sec = document.getElementById(targetId);
+        if (sec) sec.classList.add("active");
+      });
+    });
+
+    function updatePreview() {
+      const fullName = $("fullName").value.trim();
+      const jobTitle = $("jobTitle").value.trim();
+      const birthDate = $("birthDate").value.trim();
+      const email = $("email").value.trim();
+      const phone = $("phone").value.trim();
+      const address = $("address").value.trim();
+      const telegramId = $("telegramId").value.trim();
+      const linkedinUrl = $("linkedinUrl").value.trim();
+
+      const educationDegree = $("educationDegree").value.trim();
+      const educationUniversity = $("educationUniversity").value.trim();
+      const educationYears = $("educationYears").value.trim();
+
+      const expTitle1 = $("expTitle1").value.trim();
+      const expDesc1 = $("expDesc1").value.trim();
+      const expTitle2 = $("expTitle2").value.trim();
+      const expDesc2 = $("expDesc2").value.trim();
+
+      const skillsText = $("skills").value.trim();
+      const langLevel = $("langLevel").value.trim();
+
+      // اطلاعات اصلی
+      $("pv-fullName").textContent = fullName || "نام و نام خانوادگی";
+      $("pv-jobTitle").textContent = jobTitle || "عنوان شغلی / تحصیلی";
+
+      $("pv-email").textContent = email ? "ایمیل: " + email : "ایمیل: -";
+      $("pv-phone").textContent = phone ? "تلفن: " + phone : "تلفن: -";
+      $("pv-address").textContent = address ? "آدرس: " + address : "آدرس: -";
+      $("pv-birthDate").textContent = birthDate ? "تاریخ تولد: " + birthDate : "تاریخ تولد: -";
+
+      // شبکه‌های اجتماعی
+      const pvTelegram = $("pv-telegram");
+      const pvLinkedin = $("pv-linkedin");
+      pvTelegram.innerHTML = "";
+      pvLinkedin.innerHTML = "";
+
+      if (telegramId) {
+        const link = document.createElement("a");
+        link.href = `https://t.me/${telegramId.replace('@', '')}`;
+        link.className = "social-link telegram";
+        link.target = "_blank";
+        link.innerHTML = `📱 <span class="social-icon">✈️</span> تلگرام: ${telegramId}`;
+        pvTelegram.appendChild(link);
+      }
+
+      if (linkedinUrl) {
+        const link = document.createElement("a");
+        link.href = linkedinUrl;
+        link.className = "social-link linkedin";
+        link.target = "_blank";
+        link.innerHTML = `💼 <span class="social-icon">🔗</span> لینکدین`;
+        pvLinkedin.appendChild(link);
+      }
+
+      // تحصیلات
+      $("pv-educationDegree").textContent = educationDegree;
+      $("pv-educationUniversity").textContent = educationUniversity;
+      $("pv-educationYears").textContent = educationYears;
+
+      // دوره‌ها و مدارک
+      const cert1Name = $("cert1Name").value.trim();
+      const cert1Institute = $("cert1Institute").value.trim();
+      const cert1Date = $("cert1Date").value.trim();
+      const cert2Name = $("cert2Name").value.trim();
+      const cert2Institute = $("cert2Institute").value.trim();
+      const cert2Date = $("cert2Date").value.trim();
+
+      const pvCert1 = $("pv-cert1");
+      const pvCert2 = $("pv-cert2");
+      pvCert1.innerHTML = "";
+      pvCert2.innerHTML = "";
+
+      if (cert1Name) {
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "cert-name";
+        nameSpan.textContent = cert1Name;
+        const instSpan = document.createElement("span");
+        instSpan.textContent = cert1Institute;
+        const dateSpan = document.createElement("span");
+        dateSpan.className = "cert-date";
+        dateSpan.textContent = cert1Date;
+        pvCert1.appendChild(nameSpan);
+        if (cert1Institute) pvCert1.appendChild(instSpan);
+        pvCert1.appendChild(dateSpan);
+      }
+
+      if (cert2Name) {
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "cert-name";
+        nameSpan.textContent = cert2Name;
+        const instSpan = document.createElement("span");
+        instSpan.textContent = cert2Institute;
+        const dateSpan = document.createElement("span");
+        dateSpan.className = "cert-date";
+        dateSpan.textContent = cert2Date;
+        pvCert2.appendChild(nameSpan);
+        if (cert2Institute) pvCert2.appendChild(instSpan);
+        pvCert2.appendChild(dateSpan);
+      }
+
+      // تجربه‌ها
+      const pvExp1 = $("pv-exp1");
+      const pvExp2 = $("pv-exp2");
+      pvExp1.innerHTML = "";
+      pvExp2.innerHTML = "";
+
+      if (expTitle1 || expDesc1) {
+        const t1 = document.createElement("div");
+        t1.className = "exp-title";
+        t1.textContent = expTitle1 || "بدون عنوان";
+        const d1 = document.createElement("div");
+        d1.className = "exp-desc";
+        d1.textContent = expDesc1;
+        pvExp1.appendChild(t1);
+        pvExp1.appendChild(d1);
+      }
+
+      if (expTitle2 || expDesc2) {
+        const t2 = document.createElement("div");
+        t2.className = "exp-title";
+        t2.textContent = expTitle2 || "بدون عنوان";
+        const d2 = document.createElement("div");
+        d2.className = "exp-desc";
+        d2.textContent = expDesc2;
+        pvExp2.appendChild(t2);
+        pvExp2.appendChild(d2);
+      }
+
+      // مهارت‌ها
+      const pvSkills = $("pv-skills");
+      pvSkills.innerHTML = "";
+      if (skillsText) {
+        const skillsArray = skillsText
+          .split(",")
+          .map((s) => s.trim())
+          .filter((s) => s.length > 0);
+        skillsArray.forEach((skill) => {
+          const chip = document.createElement("span");
+          chip.className = "skill-chip";
+          chip.textContent = skill;
+          pvSkills.appendChild(chip);
+        });
+      }
+
+      // زبان
+      const pvLang = $("pv-langLevel");
+      if (langLevel) {
+        let levelText = "زبان انگلیسی: " + langLevel + "%";
+        const num = parseInt(langLevel, 10);
+        if (!isNaN(num)) {
+          if (num < 40) levelText += " (مبتدی)";
+          else if (num < 70) levelText += " (متوسط)";
+          else levelText += " (پیشرفته)";
+        }
+        pvLang.textContent = levelText;
+      } else {
+        pvLang.textContent = "";
+      }
+
+      // تگ‌لاین هوشمند
+      const hasEdu = educationDegree || educationUniversity || educationYears;
+      const hasExp = expTitle1 || expDesc1 || expTitle2 || expDesc2;
+      const hasSkills = skillsText.length > 0;
+      const hasSocial = telegramId || linkedinUrl;
+      const hasCert = cert1Name || cert2Name;
+
+      let tagline = "رزومه تولیدشده با رزومه‌ساز حرفه‌ای دانشجویی";
+      if (hasEdu && hasSocial && hasCert) {
+        tagline = "تحصیلات، مدارک تخصصی و حضور آنلاین";
+      } else if (hasEdu && hasCert) {
+        tagline = "تمرکز بر تحصیلات و مدارک حرفه‌ای";
+      }
+      $("pv-tagline").textContent = tagline;
+    }
+
+    function buildPlainTextCV() {
+      const fullName = $("fullName").value.trim();
+      const jobTitle = $("jobTitle").value.trim();
+      const birthDate = $("birthDate").value.trim();
+      const email = $("email").value.trim();
+      const phone = $("phone").value.trim();
+      const address = $("address").value.trim();
+      const telegramId = $("telegramId").value.trim();
+      const linkedinUrl = $("linkedinUrl").value.trim();
+
+      let text = "";
+      text += (fullName || "نام و نام خانوادگی") + "\n";
+      if (jobTitle) text += jobTitle + "\n";
+      if (birthDate) text += "تاریخ تولد: " + birthDate + "\n";
+      text += "ایمیل: " + (email || "-") + "\n";
+      text += "تلفن: " + (phone || "-") + "\n";
+      text += "آدرس: " + (address || "-") + "\n";
+      if (telegramId) text += "تلگرام: " + telegramId + "\n";
+      if (linkedinUrl) text += "لینکدین: " + linkedinUrl + "\n\n";
+
+      text += "تحصیلات:\n";
+      // ... بقیه اطلاعات
+      return text;
+    }
+
+    generateBtn.addEventListener("click", () => {
+      updatePreview();
+      showToast("پیش‌نمایش به‌روزرسانی شد ✅");
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const text = buildPlainTextCV();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("متن رزومه کپی شد 📋");
+      } catch (e) {
+        showToast("متن را دستی انتخاب و کپی کن");
+      }
+    });
+
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (!confirm("همه اطلاعات پاک شود؟")) return;
+      localStorage.removeItem(storageKey);
+      form.reset();
+      photoWrapper.style.display = "none";
+      photoImg.removeAttribute("src");
+      updatePreview();
+      showToast("اطلاعات پاک شد ♻");
+    });
+
+    themeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const theme = btn.getAttribute("data-theme");
+        themeButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (theme === "dark") {
+          previewShell.style.background = "#020617";
+          $("cvPage").style.background = "#020617";
+          $("cvPage").style.color = "#e5e7eb";
+        } else {
+          previewShell.style.background = "#f9fafb";
+          $("cvPage").style.background = "#fdfdfd";
+          $("cvPage").style.color = "#111827";
+        }
+      });
+    });
+
+    profilePhotoInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) {
+        photoWrapper.style.display = "none";
+        photoImg.removeAttribute("src");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        photoImg.src = evt.target.result;
+        photoWrapper.style.display = "flex";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadFromStorage();
+      updatePreview();
+    });
+  </script>
+</body>
+</html>
